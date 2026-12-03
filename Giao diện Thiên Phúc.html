@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyễn Thiên Phúc – Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#08222c; --deep2:#0d3342; --mint:#5eead4; --sky:#38bdf8; --coral:#fb7185; --text:#e6f4f6; --muted:#9cbcc4;
+  --font:'Lexend',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text);line-height:1.7;background:var(--deep);overflow-x:hidden;min-height:100vh}
+
+/* nền cực quang */
+.aurora{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,var(--deep2),var(--deep) 70%)}
+.aurora i{position:absolute;width:60vmax;height:30vmax;border-radius:50%;filter:blur(80px);opacity:.38;mix-blend-mode:screen;animation:wave 20s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:var(--mint);top:-12vmax;left:-15vmax}
+.aurora i:nth-child(2){background:var(--sky);top:5vmax;right:-20vmax;animation-delay:-7s;animation-duration:26s}
+.aurora i:nth-child(3){background:var(--coral);width:40vmax;height:20vmax;opacity:.2;bottom:-8vmax;left:20vw;animation-delay:-12s}
+@keyframes wave{50%{transform:translate(8vw,6vh) rotate(8deg) scale(1.12)}100%{transform:translate(-6vw,12vh) rotate(-6deg) scale(.95)}}
+canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
+
+main{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:0 24px 40px}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;padding-top:30px}
+.orbit{position:relative;width:230px;height:230px;display:grid;place-items:center}
+.avatar{width:128px;height:128px;border-radius:50%;padding:4px;background:conic-gradient(from 0deg,var(--mint),var(--sky),var(--coral),var(--mint));animation:spin 7s linear infinite;box-shadow:0 0 60px -6px rgba(94,234,212,.55)}
+.avatar span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--deep);font-size:3.2rem;font-weight:800;animation:spin 7s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring{position:absolute;inset:0;animation:spin 16s linear infinite}
+.ring.r2{inset:22px;animation-duration:11s;animation-direction:reverse}
+.chip{position:absolute;left:50%;top:0;transform:translateX(-50%);padding:4px 12px;border-radius:99px;font-size:.74rem;font-weight:500;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);white-space:nowrap}
+.ring .chip{animation:spin 16s linear infinite reverse}
+.ring.r2 .chip{animation:spin 11s linear infinite}
+.ring .chip:nth-child(2){top:auto;bottom:0}
+.hello{color:var(--muted);font-weight:300}
+h1{font-size:clamp(2.6rem,8vw,5.2rem);line-height:1.05;font-weight:800;letter-spacing:-.035em;background:linear-gradient(100deg,var(--text) 20%,var(--mint) 50%,var(--sky) 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s ease-in-out infinite alternate}
+@keyframes shine{to{background-position:100% 0}}
+.typed{font-size:1.25rem;font-weight:300;color:var(--mint);min-height:2em}
+.typed::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--coral);margin-left:4px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.btn{font:500 .95rem var(--font);color:var(--text);text-decoration:none;padding:13px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);transition:transform .3s,background .3s,box-shadow .3s}
+.btn.main{background:linear-gradient(90deg,var(--mint),var(--sky));color:var(--deep);border:0;font-weight:700}
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 30px -10px var(--mint)}
+.scroll{position:absolute;bottom:26px;width:22px;height:36px;border:2px solid rgba(255,255,255,.35);border-radius:12px}
+.scroll::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:3px;background:var(--mint);animation:dot 1.8s ease-in-out infinite}
+@keyframes dot{50%{transform:translateY(12px);opacity:.2}}
+
+/* KÍNH MỜ */
+section{padding:60px 0 6px}
+h2{font-size:1.7rem;font-weight:700;letter-spacing:-.02em;margin-bottom:24px}
+.glass{--mx:50%;--my:50%;position:relative;border-radius:20px;padding:26px;background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);overflow:hidden;transition:transform .2s ease-out}
+.glass::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx) var(--my),rgba(94,234,212,.2),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.glass:hover::before{opacity:1}
+.glass>*{position:relative}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.about p{color:#cfe6ea}
+.facts{list-style:none;display:grid;gap:12px;font-size:.93rem}
+.facts b{display:block;font-weight:500;color:var(--mint);font-size:.8rem}
+
+.skills{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.skill div.top{display:flex;justify-content:space-between;font-size:.95rem;margin-bottom:8px}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--mint),var(--sky));box-shadow:0 0 14px var(--mint);transition:width 1.5s cubic-bezier(.2,.8,.2,1)}
+
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.projects h3{font-size:1.1rem;margin-bottom:8px}
+.projects p{color:var(--muted);font-size:.93rem}
+.tag{display:inline-block;margin-top:14px;font-size:.75rem;padding:4px 12px;border-radius:99px;border:1px solid var(--coral);color:var(--coral)}
+
+.contact{display:flex;gap:14px;flex-wrap:wrap}
+.contact a{padding:14px 26px;border-radius:14px;color:var(--text);text-decoration:none;font-weight:500;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);transition:transform .3s,background .3s,color .3s}
+.contact a:hover{background:var(--mint);color:var(--deep);transform:translateY(-5px)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:70px 0 10px}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media(max-width:760px){.about{grid-template-columns:1fr}.orbit{transform:scale(.9)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.skill .bar i{width:var(--w)!important}}
+</style>
+</head>
+<body>
+<div class="aurora"><i></i><i></i><i></i></div>
+<canvas id="net" aria-hidden="true"></canvas>
+
+<main>
+  <div class="hero">
+    <div class="orbit">
+      <div class="ring"><span class="chip">SQL Server</span><span class="chip">Python</span></div>
+      <div class="ring r2"><span class="chip">C++</span><span class="chip">T-SQL</span></div>
+      <div class="avatar"><span>P</span></div>
+    </div>
+    <p class="hello">Xin chào, mình là</p>
+    <h1>Nguyễn Thiên Phúc</h1>
+    <p class="typed" id="typed" aria-live="off"></p>
+    <div class="cta">
+      <a class="btn main" href="#du-an">Xem dự án</a>
+      <a class="btn" href="#lien-he">Liên hệ</a>
+    </div>
+    <div class="scroll" aria-hidden="true"></div>
+  </div>
+
+  <section class="reveal">
+    <h2>Giới thiệu</h2>
+    <div class="about">
+      <div class="glass tilt">
+        <p>Mình là sinh viên ngành Hệ thống thông tin. Mình thích thiết kế cơ sở dữ liệu, viết T-SQL và làm những chương trình quản lý nhỏ bằng C++ và Python. Mục tiêu của mình là hiểu cách dữ liệu được tổ chức để xây dựng phần mềm thật sự hữu ích.</p>
+      </div>
+      <ul class="glass tilt facts">
+        <li><b>Lớp</b>K70_HTTT</li>
+        <li><b>Khoa</b>Công nghiệp &amp; Kiến trúc</li>
+        <li><b>Trường</b>ĐH Lâm nghiệp – Phân hiệu Đồng Nai</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>Kỹ năng</h2>
+    <div class="glass tilt skills">
+      <div class="skill"><div class="top"><span>SQL Server</span><span>80%</span></div><div class="bar"><i data-w="80" style="--w:80%"></i></div></div>
+      <div class="skill"><div class="top"><span>Mô hình thực thể kết hợp</span><span>75%</span></div><div class="bar"><i data-w="75" style="--w:75%"></i></div></div>
+      <div class="skill"><div class="top"><span>C++</span><span>65%</span></div><div class="bar"><i data-w="65" style="--w:65%"></i></div></div>
+      <div class="skill"><div class="top"><span>Python</span><span>60%</span></div><div class="bar"><i data-w="60" style="--w:60%"></i></div></div>
+    </div>
+  </section>
+
+  <section id="du-an" class="reveal">
+    <h2>Dự án học tập</h2>
+    <div class="projects">
+      <div class="glass tilt"><h3>QL_TAISAN</h3><p>Cơ sở dữ liệu quản lý tài sản trên SQL Server với bảng, ràng buộc và truy vấn.</p><span class="tag">SQL Server</span></div>
+      <div class="glass tilt"><h3>Quản lý cửa hàng điện thoại</h3><p>Chương trình console quản lý sản phẩm, nhập xuất và tìm kiếm.</p><span class="tag">C++</span></div>
+      <div class="glass tilt"><h3>Game tung hai đồng xu</h3><p>Trò chơi mô phỏng tung đồng xu và thống kê kết quả mỗi lượt.</p><span class="tag">Python</span></div>
+    </div>
+  </section>
+
+  <section id="lien-he" class="reveal">
+    <h2>Liên hệ</h2>
+    <div class="contact">
+      <a href="mailto:email@example.com">Email</a>
+      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </section>
+  <footer>© 2026 Nguyễn Thiên Phúc</footer>
+</main>
+
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// chữ gõ xoay vòng
+const roles=['Sinh viên Hệ thống thông tin','Thiết kế cơ sở dữ liệu','Lập trình C++ và Python'];
+const el=document.getElementById('typed');
+if(reduce){el.textContent=roles[0]}else{
+  let r=0,c=0,del=false;
+  (function tick(){
+    const w=roles[r];
+    c+=del?-1:1;
+    el.textContent=w.slice(0,c);
+    let d=del?35:70;
+    if(!del&&c===w.length){del=true;d=1400}
+    else if(del&&c===0){del=false;r=(r+1)%roles.length;d=350}
+    setTimeout(tick,d);
+  })();
+}
+
+// mạng hạt phản ứng theo chuột
+const cv=document.getElementById('net'),ctx=cv.getContext('2d');
+let W,H,pts=[],mouse={x:-999,y:-999};
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+  const n=Math.min(70,Math.floor(W*H/22000));
+  pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))}
+size();addEventListener('resize',size);
+addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  for(const p of pts){
+    if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+    ctx.fillStyle='rgba(94,234,212,.7)';ctx.beginPath();ctx.arc(p.x,p.y,1.6,0,6.3);ctx.fill();
+  }
+  for(let i=0;i<pts.length;i++){
+    for(let j=i+1;j<pts.length;j++){
+      const d=Math.hypot(pts[i].x-pts[j].x,pts[i].y-pts[j].y);
+      if(d<125){ctx.strokeStyle=`rgba(94,234,212,${.22*(1-d/125)})`;ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke()}
+    }
+    const dm=Math.hypot(pts[i].x-mouse.x,pts[i].y-mouse.y);
+    if(dm<170){ctx.strokeStyle=`rgba(251,113,133,${.5*(1-dm/170)})`;ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke()}
+  }
+  if(!reduce)requestAnimationFrame(draw)
+}
+draw();
+
+// thẻ kính: ánh sáng theo chuột + nghiêng nhẹ
+document.querySelectorAll('.tilt').forEach(c=>{
+  c.addEventListener('pointermove',e=>{
+    const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');
+    if(!reduce)c.style.transform=`perspective(800px) rotateY(${(x/r.width-.5)*6}deg) rotateX(${-(y/r.height-.5)*6}deg)`;
+  });
+  c.addEventListener('pointerleave',()=>c.style.transform='');
+});
+
+// hiện dần + thanh kỹ năng
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');
+  io.unobserve(e.target);
+}),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
+</script>
+</body>
+</html>
